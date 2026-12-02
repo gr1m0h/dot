@@ -1,27 +1,45 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>gr1m0h/.github:renovate-config",
-    "github>aquaproj/aqua-renovate-config#2.15.0",
-    "github>gr1m0h/vimpin-renovate-config"
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'github>gr1m0h/.github:renovate-config',
+    'github>aquaproj/aqua-renovate-config#2.15.0',
+    'github>gr1m0h/vimpin-renovate-config',
   ],
-  "dependencyDashboard": true,
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
-  "schedule": ["before 9am on monday"],
-  "packageRules": [
+  dependencyDashboard: {
+    enabled: true,
+  },
+  prConcurrentLimit: 5,
+  prHourlyLimit: 2,
+  schedule: [
+    'before 9am on monday',
+  ],
+  packageRules: [
     {
-      "managers": ["mise"],
-      "updateTypes": ["minor", "patch"],
-      "paths": ["mise.toml"],
-      "enabled": true
+      matchManagers: [
+        'mise',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      matchFileNames: [
+        'mise.toml',
+      ],
+      enabled: true,
     },
     {
-      "matchManagers": ["custom.regex"],
-      "matchFileNames": ["home/.config/nvim/**/*.lua"],
-      "groupName": "vimpin-pinned",
-      "addLabels": ["vimpin", "neovim"]
-    }
+      matchManagers: [
+        'custom.regex',
+      ],
+      matchFileNames: [
+        'home/.config/nvim/**/*.lua',
+      ],
+      groupName: 'vimpin-pinned',
+      addLabels: [
+        'vimpin',
+        'neovim',
+      ],
+    },
   ],
-  "automerge": true
+  automerge: true,
 }
