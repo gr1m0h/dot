@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "github>gr1m0h/.github:renovate-config",
     "github>aquaproj/aqua-renovate-config#2.15.0",
     "github>gr1m0h/vimpin-renovate-config"
   ],
