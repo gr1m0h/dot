@@ -21,6 +21,12 @@
       "matchFileNames": ["home/.config/nvim/**/*.lua"],
       "groupName": "vimpin-pinned",
       "addLabels": ["vimpin", "neovim"]
+    },
+    {
+      "description": "Hold Terraform updates until HashiCorp confirms release remediation.",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["terraform", "hashicorp/terraform"],
+      "enabled": false
     }
   ],
   "automerge": true
