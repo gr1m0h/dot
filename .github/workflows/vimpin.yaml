@@ -13,16 +13,16 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: gr1m0h/vimpin-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: gr1m0h/vimpin-action@618416a6105a19241a8e90234c27361bf4acf7ec # main
         with:
           mode: check
           paths: home/.config/nvim/lua/plugins
-      - uses: gr1m0h/vimpin-action@main
+      - uses: gr1m0h/vimpin-action@618416a6105a19241a8e90234c27361bf4acf7ec # main
         with:
           mode: no-api
           paths: home/.config/nvim/lua/plugins
-      - uses: gr1m0h/vimpin-action@main
+      - uses: gr1m0h/vimpin-action@618416a6105a19241a8e90234c27361bf4acf7ec # main
         with:
           mode: verify-check
           paths: home/.config/nvim/lua/plugins
@@ -34,14 +34,14 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: gr1m0h/vimpin-action@main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: gr1m0h/vimpin-action@618416a6105a19241a8e90234c27361bf4acf7ec # main
         id: vimpin
         with:
           mode: update
           paths: home/.config/nvim/lua/plugins
       - if: steps.vimpin.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
         with:
           title: "chore(deps): vimpin --update"
           branch: vimpin-update
